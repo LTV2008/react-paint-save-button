@@ -1,6 +1,7 @@
 import React, {Component, PropTypes} from 'react';
 import CanvasView from './CanvasView.jsx';
 import Editor from './ConnectedEditor.js';
+import createAction from '../../actions/ActionFactory.js';
 
 export class Canvas extends Component {
 
@@ -34,6 +35,29 @@ export class Canvas extends Component {
 
 	onMouseOut(e) {
 		this.editor.onMouseOut(e);
+	}
+
+	loadImage(file) {
+		if (!this.editor) {
+			return;
+		}
+		this.editor.loadImage(file, (image) => {
+			this.props.store.dispatch(createAction('LOAD_IMAGE', {image}));
+		});
+	}
+
+	saveImage(filename) {
+		if (!this.editor) {
+			return;
+		}
+
+		const canvas = this.editor.canvas;
+		const link = document.createElement('a');
+		link.download = filename || 'react-paint.png';
+		link.href = canvas.toDataURL('image/png');
+		document.body.appendChild(link);
+		link.click();
+		document.body.removeChild(link);
 	}
 
 	render() {

@@ -22,5 +22,9 @@
 	"EXTEND_STROKE": {
 		"type": "react-paint/canvas/EXTEND_STROKE",
 		"args": ["image"]
+	},
+	"LOAD_IMAGE": {
+		"type": "react-paint/canvas/LOAD_IMAGE",
+		"args": ["image"]
 	}
 }

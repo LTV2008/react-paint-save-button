@@ -70,6 +70,27 @@ describe('Canvas reducer', () => {
 
     })
 
+    describe('upon LOAD_IMAGE', () => {
+
+        let action = createAction('LOAD_IMAGE', img1);
+
+        it('should update the present canvas', () => {
+            let actual = reducer(buildCanvasState([img2], img3), action);
+            actual.present.should.deep.equal(img1);
+        });
+
+        it('should add the previous canvas to the past', () => {
+            let actual = reducer(buildCanvasState([img2], img3), action);
+            actual.past.should.deep.equal([img2, img3]);
+        });
+
+        it('should reset the future', () => {
+            let actual = reducer(buildCanvasState([], img2, [img3]), action);
+            actual.future.should.deep.equal([]);
+        });
+
+    });
+
     describe('upon UNDO', () => {
 
         let action = createAction('UNDO');

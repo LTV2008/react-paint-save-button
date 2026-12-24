@@ -30,6 +30,9 @@ Object.keys(document.defaultView).forEach((property) => {
   }
 });
 
-global.navigator = {
-  userAgent: 'node.js'
-};
+Object.defineProperty(global, 'navigator', {
+  configurable: true,
+  value: {
+    userAgent: 'node.js'
+  }
+});

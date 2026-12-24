@@ -19,6 +19,12 @@ export function canvas(state = initialState.canvas, action) {
 				...state,
 				present: {image: action.image}
 			};
+		case type('LOAD_IMAGE'):
+			return {
+				past: [...state.past, state.present].filter((entry) => entry && entry.image),
+				present: {image: action.image},
+				future: []
+			};
 		case type('UNDO'):
 			let previous = state.past[state.past.length - 1];
 			if (previous) {
